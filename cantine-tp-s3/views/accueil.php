@@ -17,6 +17,11 @@ $type = $type ?? 'succes';
 $saisie = $saisie ?? [];
 $dateJour = $dateJour ?? '2026-03-02';
 
+/*
+Ny values tao anatiny tamin'ny voalohany
+$e($saisie['date_debut'] ?? '')
+$e($saisie['date_fin'] ?? '')
+*/
 // Valuers par defaut :
 $dateDebut = '2026-04-10' ;
 $dateFin = '2026-04-10' ;
@@ -76,10 +81,10 @@ $dateFin = '2026-04-10' ;
             <input type="text" name="couverts" value="<?= $e($saisie['couverts'] ?? '') ?>">
         </label>
         <label>Premier jour (AAAA-MM-JJ)
-            <input type="text" name="date_debut" value="<?= $e($saisie['date_debut'] ?? '') ?>" placeholder="2026-04-10">
+            <input type="text" name="date_debut" value="<?= $e($dateDebut) ?>" placeholder="2026-04-10">
         </label>
         <label>Dernier jour (AAAA-MM-JJ)
-            <input type="text" name="date_fin" value="<?= $e($saisie['date_fin'] ?? '') ?>" placeholder="2026-04-10">
+            <input type="text" name="date_fin" value="<?= $e($dateFin) ?>" placeholder="2026-04-10">
         </label>
         <label>Date du jour (paramètre de test)
             <input type="text" name="date_jour" value="<?= $e($dateJour) ?>">
