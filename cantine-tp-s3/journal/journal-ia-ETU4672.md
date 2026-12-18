@@ -13,8 +13,14 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 18/12/2026 13:44| Mode IA | PHP Fatal error:  Uncaught PDOException: could not find driver, pourquoi ? | Faites cette commande : sudo apt update && sudo apt install php-sqlite3 | OUI | Pas de commit |
+| 2 | 18/12/2026 15:07 | Gemini | Comment caster une date en php, et comment faire la difference | DateTimeImmutable::createFromFormat('!Y-m-d', $date) ... | Pas d'utilisation de la date du jour | fb87091 |
+| 3 | 18/12/2026 15:13 | Gemini | Veuillez me donner R3 et R4, je ne sais pas la syntaxe | CODE | Aucune | Pas de commit |
+| 4 | 18/12/2026 16:03 | Gemini | Pourquoi le code n'entre jamais dans le bloc nom vide | Car $erreur est fausse a cause de R3 et R4 | Ajout de condition if | 0edf241 |
+| 5 | | | | | | |
+| 6 | | | | | | |
+| 7 | | | | | | |
+| 8 | | | | | | |
 
 ## Bilan personnel
 

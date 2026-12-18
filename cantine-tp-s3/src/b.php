@@ -11,8 +11,8 @@ function parseDateIso(string $date): ?DateTimeImmutable
 }
 
 /**
- * R3 : vérifie que date_debut est au moins à +2 jours de date_du_jour.
- * Retourne null si OK, sinon un message commençant par "R3 : ".
+ * R3 : Délai de préparation (Le premier jour doit tomber au moins 2 jours après la date du jour.)
+ * Retourne null si OK, sinon un message avec "R3 : ... ".
  */
 function verifierDelaiPreparation(string $dateDuJour, string $dateDebut): ?string
 {
@@ -50,8 +50,8 @@ function couvertsConfirmesLeJour(PDO $pdo, string $jour): int
 }
 
 /**
- * R4 : vérifie la capacité max de 120 couverts/jour sur toute la période.
- * Retourne null si OK, sinon un message commençant par "R4 : ".
+ * R4 : Disponibilite (couverts déjà réservés ce jour-là + couverts demandés ≤ 120)
+ * Retourne null si OK, sinon un message "R4 : ... ".
  */
 function verifierDisponibilite(
     PDO $pdo,
