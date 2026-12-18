@@ -22,12 +22,69 @@ Flight::route('GET /', function () {
     ]);
 });
 
-Flight::route('POST /', function() {
+Flight::route('POST /reserver', function() {
     $pdo = Database::connexion();
 
-    // Verfications R1, R2, R3, R4
+    // 1. Lecture du formulaire
+    $req      = Flight::request()->data;
+    $client   = trim((string) ($req->client ?? ''));
+    $couverts = trim((string) ($req->couverts ?? ''));
+    $menu     = (string) ($req->menu ?? '');
+    $debut    = (string) ($req->date_debut ?? '');
+    $fin      = (string) ($req->date_fin ?? '');
+    $dateJour = (string) ($req->date_jour ?? '2026-03-02');
 
-    Flight:: render('accueil', []);
+    $erreur = null;
+
+    // T2 : R1
+    $n = filter_var($couverts, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 50]]);
+
+    if ($client === '' || mb_strlen($client) > 40) {          // <-- $client
+        $erreur = "R1 : le nom doit faire entre 1 et 40 caractères.";
+    } elseif ($n === false) {
+        $erreur = "R1 : les couverts doivent être un entier entre 1 et 50.";
+    } else {
+        $st = $pdo->prepare('SELECT COUNT(*) FROM menus WHERE code = ?');
+        $st->execute([$menu]);
+        if ((int) $st->fetchColumn() === 0) {
+            $erreur = "R1 : ce menu n'existe pas.";
+        }
+    }
+
+    // T2 : R2
+    if ($erreur === null) {
+        // Je caste les dates IA
+        $d1 = DateTimeImmutable::createFromFormat('!Y-m-d', $debut);
+        $d2 = DateTimeImmutable::createFromFormat('!Y-m-d', $fin);
+
+        if (!$d1 || $d1->format('Y-m-d') !== $debut || !$d2 || $d2->format('Y-m-d') !== $fin) {
+            $erreur = "R2 : dates invalides (format AAAA-MM-JJ).";
+        } elseif ($d2 < $d1) {
+            $erreur = "R2 : la date de fin est avant la date de début.";
+        } elseif ($d1->diff($d2)->days + 1 > 5) {
+            $erreur = "R2 : la durée maximale est de 5 jours.";
+        }
+    }
+
+    // R3 et R4 : à ajouter ici (B)
+
+    // T1 : enregistrement
+    if ($erreur === null) {
+        $pdo->prepare(
+            "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+             VALUES (?, ?, ?, ?, ?, 0, 'confirmee', ?)"
+        )->execute([$client, $menu, $n, $debut, $fin, $dateJour]);   // <-- $client
+    }
+
+    // 4. Réaffichage
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus'        => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message'      => $erreur ?? 'Réservation enregistrée.',
+        'type'         => $erreur === null ? 'succes' : 'erreur',
+        'saisie'       => $erreur === null ? [] : $req->getData(),
+        'dateJour'     => $dateJour,
+    ]);
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
