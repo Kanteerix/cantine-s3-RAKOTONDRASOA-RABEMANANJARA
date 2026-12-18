@@ -64,7 +64,7 @@ function verifierDisponibilite(
     $fin = parseDateIso($dateFin);
 
     if ($debut === null || $fin === null || $fin < $debut) {
-        return 'R4 : période invalide.';
+        return 'Periode invalide.';
     }
 
     for ($courant = $debut; $courant <= $fin; $courant = $courant->modify('+1 day')) {
@@ -72,7 +72,7 @@ function verifierDisponibilite(
         $dejaPris = couvertsConfirmesLeJour($pdo, $jour);
 
         if ($dejaPris + $couvertsDemandes > $capaciteMax) {
-            return "R4 : capacité dépassée le {$jour} ({$dejaPris} déjà réservés).";
+            return "Capacite dépassee le {$jour} ({$dejaPris} deja reserves).";
         }
     }
 
