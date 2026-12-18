@@ -22,6 +22,14 @@ Flight::route('GET /', function () {
     ]);
 });
 
+Flight::route('POST /', function() {
+    $pdo = Database::connexion();
+
+    // Verfications R1, R2, R3, R4
+
+    Flight:: render('accueil', []);
+});
+
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();
