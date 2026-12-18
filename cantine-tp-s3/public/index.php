@@ -75,7 +75,7 @@ Flight::route('POST /reserver', function() {
     $erreur = verifierDelaiPreparation($dateJour, $debut);
     
     // R4
-    $erreur = verifierDisponibilite($pdo,$debut, $fin, $couverts);
+    $erreur = verifierDisponibilite($pdo,$debut, $fin, (int)$couverts);
 
     // T1 : enregistrement
     if ($erreur === null) {

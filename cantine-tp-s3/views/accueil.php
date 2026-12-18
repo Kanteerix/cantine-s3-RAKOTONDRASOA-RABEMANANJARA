@@ -16,6 +16,10 @@ $message = $message ?? null;
 $type = $type ?? 'succes';
 $saisie = $saisie ?? [];
 $dateJour = $dateJour ?? '2026-03-02';
+
+// Valuers par defaut :
+$dateDebut = '2026-04-10' ;
+$dateFin = '2026-04-10' ;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
