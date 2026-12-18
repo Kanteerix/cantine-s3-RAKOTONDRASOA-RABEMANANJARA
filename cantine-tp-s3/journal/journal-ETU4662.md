@@ -14,14 +14,23 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
+| 18/12/2026 15:10 | T1-T2 : Validation de R1 et R2 | 8ca63bb | | |
 | | | | | |
 | | | | | |
 | | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+
 
 ## Difficultés rencontrées
 
 (Un problème, la cause trouvée, la solution.)
 
 ## Apprentissages
-
+- 
 (Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+
+# Remarque :
+- Pour les jeux de test, dans la liste deroulante, il n'y a pas de menu poulet
+
