@@ -1,6 +1,9 @@
 <?php
 
 declare(strict_types=1);
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
 
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../src/b.php';
@@ -94,5 +97,10 @@ Flight::route('POST /reserver', function() {
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+// Pour afficher les erreurs :
+Flight::set('flight', true);
+Flight::set('flight.debug', true);
+Flight::set('flight.log_errors', true); // Envoie aussi les erreurs dans les logs du serveur
+
 
 Flight::start();
