@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. C'est pour avoir des erreurs plus precises et pour une meilleure controle des donnes que l'utilisateur ecrit, car si on fait tout simplement type=number ou date, les erreurs seront trop globales.
+2. Dans b.php, fonction `couvertsConfirmesLeJour(PDO $pdo, string $jour)`, avec le `where statut=confirme`. Si on l'oubliait, il y aura des periodes ou elle ne sera pas disponible, pourtant la reservation d'avant etait annulee.
+3. Il faut d'abord verifier la syntaxe puis la logique. Exemple : N1-23 qui n'a pas de nom de client
 
 ### Niveau 2
 
