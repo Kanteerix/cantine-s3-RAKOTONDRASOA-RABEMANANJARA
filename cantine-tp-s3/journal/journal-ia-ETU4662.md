@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 | 18/12/2026| gemini | Apres les etapes dans l'enonce, quand je fais enfin "composer start", le serveur fait erreur 500, pourquoi?| Il dit qu'il faut faire "sudo apt install php-sqlite3"| Ca marche | Pas de commit, c'est local |
 | 2 | | | | | | |
 
 ## Bilan personnel

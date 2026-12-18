@@ -5,7 +5,7 @@
 - **Nom et prénom** : RAKOTONDRASOA Anjaranirina Kanto Princia
 - **Numéro d'étudiant** : ETU4662
 - **Rôle dans le binôme** : A
-- **Dépôt** : https://github.com/Kanteerix/s3_cantine_git.git
+- **Dépôt** : https://github.com/Kanteerix/cantine-s3-RAKOTONDRASOA-RABEMANANJARA.git
 - **Binôme** : RABEMANANJARA Fifaliana Fanjaniaina
 
 ## Journal des tâches

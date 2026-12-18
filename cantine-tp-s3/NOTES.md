@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RAKOTONDRASOA Anjaranirina Kanto Princia| ETU4662 | Kanto RAKOTONDRASOA |
+| Étudiant B | RABEMANANJARA Fifaliana Fanjaniaina | ETU4672 | fifa-rabemananjara |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Kanteerix/cantine-s3-RAKOTONDRASOA-RABEMANANJARA.git
 
 ---
 
