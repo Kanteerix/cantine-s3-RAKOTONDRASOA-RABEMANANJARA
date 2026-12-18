@@ -1,9 +1,9 @@
-# Journal de travail : ETU<numéro>
+# Journal de travail : ETU4662
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ETU<numéro>.md` (avec votre numéro d'étudiant), puis remplissez-le au fil du travail.
 
 - **Nom et prénom** : RAKOTONDRASOA Anjaranirina Kanto Princia
-- **Numéro d'étudiant** : ETU004662
+- **Numéro d'étudiant** : ETU4662
 - **Rôle dans le binôme** : A
 - **Dépôt** : https://github.com/Kanteerix/s3_cantine_git.git
 - **Binôme** : RABEMANANJARA Fifaliana Fanjaniaina
