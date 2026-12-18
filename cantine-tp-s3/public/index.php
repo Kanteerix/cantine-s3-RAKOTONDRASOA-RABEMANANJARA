@@ -43,7 +43,7 @@ Flight::route('POST /reserver', function() {
     // T2 : R1
     $n = filter_var($couverts, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 50]]);
 
-    if ($client === '' || mb_strlen($client) > 40) {          // <-- $client
+    if ($client === '' || mb_strlen($client) > 40) {     
         $erreur = "R1 : le nom doit faire entre 1 et 40 caractères.";
     } elseif ($n === false) {
         $erreur = "R1 : les couverts doivent être un entier entre 1 et 50.";
