@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../src/b.php';
 
 use App\Database;
 
@@ -53,9 +54,10 @@ Flight::route('POST /reserver', function() {
 
     // T2 : R2
     if ($erreur === null) {
-        // Je caste les dates IA
-        $d1 = DateTimeImmutable::createFromFormat('!Y-m-d', $debut);
-        $d2 = DateTimeImmutable::createFromFormat('!Y-m-d', $fin);
+        // Je caste les dates IA 
+        // dans une fonction que B a cree 
+        $d1 = parseDateIso($debut);
+        $d2 = parseDateIso($fin);
 
         if (!$d1 || $d1->format('Y-m-d') !== $debut || !$d2 || $d2->format('Y-m-d') !== $fin) {
             $erreur = "R2 : dates invalides (format AAAA-MM-JJ).";
