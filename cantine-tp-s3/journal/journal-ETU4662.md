@@ -24,9 +24,22 @@ Une ligne par tâche (ou par correction importante).
 
 
 ## Difficultés rencontrées
+- Certaines syntaxes sont un peu dures a comprendre
+- 
 
-(Un problème, la cause trouvée, la solution.)
 
 ## Apprentissages
-- 
+- Je comprends les lignes :
+```php
+Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => null,        // texte affiché en haut de page
+        'type' => 'succes',       // 'succes' ou 'erreur'
+        'saisie' => [],           // valeurs à remettre dans le formulaire
+        'dateJour' => '2026-03-02',
+    ]);
+``` 
+Ca affiche l'accueil.php
+- Je comprends la route(lien, premiere argument), c'est comme dans Servlet doGet() et doPost() 
 (Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
